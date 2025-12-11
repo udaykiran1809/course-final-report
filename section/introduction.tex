@@ -1,0 +1,27 @@
+\section{Introduction}
+Federated learning (FL) is a distributed machine learning framework where global model is shared, and multiple clients collaborate to train a global model without sharing their local, private data. The clients will train the model locally and send only the model updates to the central server where the central server will aggregate all the updates and update the global model. This process exposes the global model to various security risks, most notably backdoor attacks. A backdoor is a hidden vulnerability, introduced by a malicious client, that forces the model to make an attacker-chosen prediction wherever a specific, malicious “trigger” is present in the input. The model continues to function normally on all other clean inputs, making the attack stealthy and difficult to detect.
+\subsection{Background}
+A backdoor attack aims to manipulate the model’s behaviour by injecting a hidden vulnerability. The attacker’s goal is to poison the training data so that the final model will misclassify any input containing a malicious trigger to a target class that is selected by an attacker. The model will function normally on all other inputs, making it stealthy.
+Early the research was focused on centralized backdoor attacks, where one or more malicious clients use the same, complete “global trigger” pattern in their local training data. However, this method can be less effective, as the malicious updates can be flagged by the server before aggregation.
+To address this, the Distributed Backdoor Attack (DBA) was proposed which is alternative to the centralized backdoor attack. The idea of DBA is to decompose a global trigger into separate “local patterns”. Each malicious client uses only one of these partial patterns into its local dataset. Once the whole trigger or pattern is updated to the global model, the model will learn to output to the target class when the trigger is present in the input. 
+
+\subsection{Motivation}
+In DBA, the authors note that malicious effects can be weakened by benign aggregation over subsequent rounds, and that if the poison interval between injections is too long, “early embedded triggers may be totally forgotten”, which will affect the attack. Our study wants to test these limitations of forgetting under dilution. Specifically, by splitting the trigger into a prefix and suffix and inserting a dilution period before the suffix, we want to check whether the global model can recall the prefix after dilution and fuse it with the newly introduced suffix to activate the backdoor. 
+\subsection{Challenges}
+The primary challenge of this proposed method is achieving a stealthy and effective attack.
+\begin{itemize}
+    \item Model Recall: The global model must successfully “recall” the first partial trigger and fuse it with the second partial trigger. This is difficult because the model will undergo several rounds of benign updates, which are designed to dilute the malicious trace.
+    \item Attack stealth: The attack must remain undetected. Traditional defences look for clients submitting model updates that are very different from the others. A split attack may avoid detection, but we must ensure that partial trigger should not create a detectable anomaly.
+\end{itemize}
+
+\subsection{Tasks}
+The primary tasks are:
+\begin{itemize}
+    \item Implement the proposed split-trigger (prefix/suffix) attack method.
+    \item Experiment with the “dilution” phase, changing the number of benign rounds between the prefix and suffix.
+    \item Evaluate the attack’s effectiveness and stealth comparted to existing backdoor attacks.
+\end{itemize}
+
+
+
+

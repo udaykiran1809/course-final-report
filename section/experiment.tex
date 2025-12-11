@@ -1,0 +1,21 @@
+\section{Preliminary Results}
+As this is a project proposal, the implementation and experiments have not yet been conducted. Therefore, no empirical results are available at this time.
+\subsection{Data Preparation}
+This experiment will be conducted on a standard image classification dataset, such as CIFAR-10 or FMNIST, which are common benchmarks in federated learning and backdoor attack. The dataset will be distributed among a pool of simulated clients to model the federated environment.
+The poisoned dataset will be created as follows:
+\begin{itemize}
+    \item Trigger Design: We will design a split-trigger with different patterns such as ‘jigsaw puzzle’ pattern, where k1 (prefix ) and k2 (suffix) are two non-overlapping patterns (e.g., small pixel blocks in opposite corners of the image).
+    \item Data poisoning: For malicious clients, a portion of their local data will be poisoned by applying the appropriate partial trigger (k1 or k2) and changing the label to the chosen target class.
+\end{itemize}
+
+\subsection{Experiment Configuration}
+The core of the experiment will be to test out four-phases attack.
+\subsection{Baselines}
+To validate the stealth and effectiveness of our proposed attack, we will compare its performance against two key baselines:
+\begin{itemize}
+    \item Baseline 1: Centralized Backdoor Attack: A standard attack where one or more clients inject the full, combined trigger (k1+k2) in a single round.
+    \item Baseline 2: Standard DBA: An attack based on the original DBA paper, where two malicious clients participate in the same round, one submitting k1 and the other submitting k2.
+\end{itemize}
+
+\subsection{Results}
+We will measure the results based on the attack success rate.

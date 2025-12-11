@@ -1,0 +1,45 @@
+\section{Task and Method}
+Our proposed method is splitting the backdoor attack for maximum stealth. The attack is executed in four distinct phases, separating the injection of the trigger into two parts (a “prefix” and a “suffix”) and inserting a “dilution phase” between them.
+\subsection{Task 1 and Method}
+\textbf{Task}: To insert the first partial trace of the backdoor into the global model.\\
+
+\textbf{Method}:
+\begin{itemize}
+    \item The complete malicious trigger is split into two parts: a prefix (k1) and a suffix (k2).
+    \item A malicious client (client 1) is selected for the training round.
+    \item Client 1 trains on its local data, which has been poisoned with only the first partial trigger, the prefix (k1).
+    \item Client 1 submits its model update to the federated server. The global model is aggregated, and it now contains a partial trace of the backdoor.
+\end{itemize}
+\subsection{Task 2 and Method}
+\textbf{Task} To allow the malicious trace from Phase 1 to be diluted. \\
+
+\textbf{Method}:
+\begin{itemize}
+    \item For the next several rounds of training, no malicious clients are involved.
+    \item The global model is updated exclusively by benign clients, following the normal federated learning process.
+    \item This phase is intended to dilute the malicious trace of the prefix (k1), making it less detectable and testing the model’s ability to “forget” the partial attack.
+
+\end{itemize}
+
+\subsection{Task 3 and Method}
+\textbf{Task} To insert the second partial trace of the backdoor and trigger the fusion with the “forgotten” prefix.\\
+
+\textbf{Method}:
+\begin{itemize}
+    \item After the dilution phase, a second malicious client (client 2) is selected.
+    \item Client 2 trains on its local data, which has been poisoned with only the second partial trigger, the suffix (k2).
+    \item Client 2 submits its update to the server.
+    \item The attack’s success now depends on the global model’s ability to recall the trace of k1 from phase 1 and fuse it with k2.
+\end{itemize}
+
+\subsection{Task 4 and Method}
+\textbf{Task}: To evaluate the success of the fused backdoor.\\\\
+
+\textbf{Method}:
+\begin{itemize}
+    \item The final, aggregated global model is tested at inference time.
+    \item We will present the model with inputs containing the complete, fused trigger (both prefix and suffix).
+    \item We will check whether the model misclassifies these triggered inpits to the attacker’s chosen target label.
+\end{itemize}
+
+
